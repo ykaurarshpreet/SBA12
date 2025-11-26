@@ -1,5 +1,5 @@
 const express = require('express');
-
+const {searchedMovies, getMoviesById} = require('../controllers/movieController')
 const movieRouter = express.Router();
 
 // Routes
@@ -15,20 +15,14 @@ movieRouter.get('/', (req, res) => {
 /**
  * GET /api/movies/search
  */
-movieRouter.get('/search', (req, res) => {
-    res.send('Searching...')
-});
+movieRouter.get('/search', searchedMovies);
+
 
 /**
  * GET /api/movies/:id
  */
-movieRouter.get('/:id', (req, res) => {
-    res.send(`Data for movie: ${req.params.id}`);
-});
+movieRouter.get('/:id', getMoviesById)
 
 
 
-
-
-
-module.exports = movieRouter
+module.exports = movieRouter;
